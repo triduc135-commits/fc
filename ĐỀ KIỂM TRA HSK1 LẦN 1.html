@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BÀI KIỂM TRA GIỮA KÌ HSK1</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#e3f2fd,#bbdefb);
+margin:0;padding:20px}
+.container{max-width:1000px;margin:auto;background:white;padding:25px;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+h1{text-align:center;color:#1565c0}
+.section{margin-top:20px;padding:15px;border:2px solid #90caf9;border-radius:15px}
+textarea,input[type=text]{width:100%;padding:10px;border:1px solid #90caf9;border-radius:8px}
+button{background:#2196f3;color:white;border:none;padding:12px 25px;border-radius:10px;cursor:pointer}
+button:hover{background:#1976d2}
+.score{background:#e3f2fd;padding:15px;border-radius:12px;margin-top:20px}
+#timer{position:fixed;top:10px;right:10px;background:#1976d2;color:white;padding:12px 18px;border-radius:12px;font-size:22px;font-weight:bold}
+#login{text-align:center;margin-top:120px}
+</style>
+</head>
+<body>
+<div id="timer">30:00</div>
+
+<div id="login">
+<h2>🌸 Đăng nhập làm bài 🌸</h2>
+<input type="text" id="studentName" placeholder="Nhập họ tên" style="max-width:350px">
+<br><br>
+<button onclick="startExam()">Bắt đầu</button>
+</div>
+
+<div class="container" id="exam" style="display:none">
+<h1>💙 BÀI KIỂM TRA GIỮA KÌ HSK1 💙</h1>
+
+<form id="examForm">
+
+<!-- Phần I -->
+<div class="section">
+<h2>I. 翻译成中文 (6 điểm)</h2>
+<p>1. Mẹ của anh ấy 65 tuổi rồi.</p><textarea name="c1"></textarea>
+<p>2. Anh ấy hỏi bạn ngày mai có muốn đi đến trường học tiếng Trung không?</p><textarea name="c2"></textarea>
+<p>3. Hôm nay là thứ 3 ngày 29 tháng 10.</p><textarea name="c3"></textarea>
+<p>4. Nhà bạn có bao nhiêu người biết nói tiếng Trung?</p><textarea name="c4"></textarea>
+<p>5. Chữ Hán đó đọc như thế nào?</p><textarea name="c5"></textarea>
+<p>6. Xin hỏi, mười cái ly bao nhiêu tiền?</p><textarea name="c6"></textarea>
+</div>
+
+<!-- Phần II -->
+<div class="section">
+<h2>II. 翻译成越南语 (1 điểm)</h2>
+<p>你好！我叫李月。我是越南人。我今年16岁。我的生日是2月5号。我是学生。我家有四口人：爸爸、妈妈、弟弟和我。我爸爸是美国人。他今年45岁。我爸妈是老师。他们有很多学生。我妈妈做的菜很好吃。她会做中国菜。我喜欢学汉语。我三月去中国学习。</p>
+<textarea name="viet"></textarea>
+</div>
+
+<!-- Phần III -->
+<div class="section">
+<h2>III. 组句 (4 điểm)</h2>
+<p>1. 学生 / 学校 / 有 / 多少 / 你 / 的 / 个</p><input type="text" name="group1">
+<p>2. 很好 / 我的汉语 / 朋友 / 我 / 的 / 说</p><input type="text" name="group2">
+<p>3. 道 / 怎么 / 菜 / 这 / 做</p><input type="text" name="group3">
+<p>4. 请 / 喝 / 牛奶 / 想 / 你 / 问 / 吗 / 杯</p><input type="text" name="group4">
+</div>
+
+<!-- Phần IV -->
+<div class="section">
+<h2>IV. 改错误 (5 điểm)</h2>
+<p>1. 他是一口好人。</p><input type="text" name="fix1">
+<p>2. 朋友的他是我。</p><input type="text" name="fix2">
+<p>3. 我学汉语三月了。</p><input type="text" name="fix3">
+<p>4. 我没会做中国菜。</p><input type="text" name="fix4">
+<p>5. 她是一个很好的男朋友。</p><input type="text" name="fix5">
+</div>
+
+<br>
+<button type="button" onclick="submitExam()">Nộp bài</button>
+</form>
+
+<div id="result"></div>
+</div>
+
+<script>
+let duration=30*60; // 30 phút
+let timer;
+let student='';
+
+function startExam(){
+ student=document.getElementById('studentName').value.trim();
+ if(!student){alert('Nhập họ tên');return;}
+ document.getElementById('login').style.display='none';
+ document.getElementById('exam').style.display='block';
+ startTimer();
+}
+
+function startTimer(){
+ let t=duration;
+ timer=setInterval(()=>{
+  let m=Math.floor(t/60),s=t%60;
+  document.getElementById('timer').innerHTML=m+":"+(s<10?"0":"")+s;
+  t--;
+  if(t<0){clearInterval(timer);submitExam();}
+ },1000);
+}
+
+function n(x){return x.replace(/\s+/g,'').trim();}
+
+function submitExam(){
+ clearInterval(timer);
+
+ const ans={
+   c1:"他妈妈六十五岁了",
+   c2:"他问你明天想不想去中文学校",
+   c3:"今天是星期二十月二十九号",
+   c4:"你家有多少个人会说汉语",
+   c5:"那个汉字怎么读",
+   c6:"请问十个杯子多少钱",
+   viet:"xinchao!toitenlýnguyệttoilàngườiviệtnamnamnaytoilà16tuổi...",
+   group1:"你的学校有多少个学生",
+   group2:"我的朋友汉语说得很好",
+   group3:"这道菜怎么做",
+   group4:"请问你想喝牛奶吗",
+   fix1:"他是一个好人",
+   fix2:"他是我的朋友",
+   fix3:"我学汉语三个月了",
+   fix4:"我不会做中国菜",
+   fix5:"她是一个很好的女朋友"
+ };
+
+ let score=0;
+
+ // Phần I: 6 câu, mỗi câu 1 điểm
+ ["c1","c2","c3","c4","c5","c6"].forEach(k=>{
+   let el=document.querySelector(`[name="${k}"]`);
+   if(el && n(el.value)===n(ans[k])) score+=1;
+ });
+
+ // Phần II: 1 câu, đúng được 1 điểm
+ if(n(document.querySelector('[name="viet"]').value)===n(ans.viet)) score+=1;
+
+ // Phần III: 4 câu, tổng 2 điểm => mỗi câu 0.5 điểm
+ ["group1","group2","group3","group4"].forEach(k=>{
+   let el=document.querySelector(`[name="${k}"]`);
+   if(el && n(el.value)===n(ans[k])) score+=0.5;
+ });
+
+ // Phần IV: 5 câu, tổng 1 điểm => mỗi câu 0.2 điểm
+ ["fix1","fix2","fix3","fix4","fix5"].forEach(k=>{
+   let el=document.querySelector(`[name="${k}"]`);
+   if(el && n(el.value)===n(ans[k])) score+=0.2;
+ });
+
+ document.querySelectorAll("input,textarea,button").forEach(e=>e.disabled=true);
+
+ document.getElementById('result').innerHTML=`
+ <div class="score">
+ <h2>🎉 Kết quả 🎉</h2>
+ <p><b>Học sinh:</b> ${student}</p>
+ <p><b>Điểm (thang 10):</b> ${score.toFixed(2)}/10</p>
+ <p><b>Tỷ lệ đúng:</b> ${(score/10*100).toFixed(1)}%</p>
+ </div>`;
+}
+</script>
